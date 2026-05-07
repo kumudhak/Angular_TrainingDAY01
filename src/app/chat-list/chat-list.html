@@ -1,1 +1,76 @@
-<p>chat-list works!</p>
+<!-- Chat Page -->
+<div class="page-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a routerLink="/login-successful" class="nav-brand">📱 Dashboard</a>
+    <div class="nav-links">
+      <a routerLink="/chat" class="nav-link active">💬 Chat</a>
+      <a routerLink="/users" class="nav-link">👥 Users</a>
+      <a routerLink="/documents" class="nav-link">📄 Documents</a>
+      <a routerLink="/logout" class="nav-link logout-link">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <!-- Chat Container -->
+  <div class="chat-wrapper">
+    <div class="chat-card">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <h1>💬 Group Chat</h1>
+        <button class="btn btn-refresh" (click)="refreshChats()">🔄 Refresh</button>
+      </div>
+
+      <!-- Error Message -->
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+
+      <!-- Chat Messages Area -->
+      <div class="chat-messages" #chatContainer>
+        @if (isLoading()) {
+          <div class="loading">
+            <p>Loading messages...</p>
+          </div>
+        } @else {
+          @for (chat of chats(); track chat.id) {
+            <div class="message" [class.own-message]="isOwnMessage(chat)">
+              <div class="message-header">
+                <span class="sender-name">{{ chat.fullname }}</span>
+                <span class="message-time">{{ formatDate(chat.date) }}</span>
+              </div>
+              <div class="message-content">
+                {{ chat.message }}
+              </div>
+            </div>
+          } @empty {
+            <div class="empty-chat">
+              <p>No messages yet. Start the conversation!</p>
+            </div>
+          }
+        }
+      </div>
+
+      <!-- Message Input -->
+      <form class="chat-input" [formGroup]="chatForm" (ngSubmit)="sendMessage()">
+        <input
+          type="text"
+          formControlName="message"
+          placeholder="Type your message..."
+          [disabled]="isSending()"
+          (keyup.enter)="sendMessage()"
+        />
+        <button
+          type="submit"
+          class="btn btn-send"
+          [disabled]="chatForm.invalid || isSending()"
+        >
+          @if (isSending()) {
+            <span>Sending...</span>
+          } @else {
+            <span>Send 📤</span>
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

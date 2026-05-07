@@ -1,1 +1,83 @@
-<p>users-list works!</p>
+<!-- Users List Page -->
+<div class="page-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a routerLink="/login-successful" class="nav-brand">📱 Dashboard</a>
+    <div class="nav-links">
+      <a routerLink="/chat" class="nav-link">💬 Chat</a>
+      <a routerLink="/users" class="nav-link active">👥 Users</a>
+      <a routerLink="/documents" class="nav-link">📄 Documents</a>
+      <a routerLink="/logout" class="nav-link logout-link">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="page-header">
+      <h1>User Management</h1>
+      <button class="btn btn-primary" (click)="loadUsers()">🔄 Refresh</button>
+    </div>
+
+    <!-- Messages -->
+    @if (successMessage()) {
+      <div class="alert alert-success">{{ successMessage() }}</div>
+    }
+    @if (errorMessage()) {
+      <div class="alert alert-danger">{{ errorMessage() }}</div>
+    }
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="loading">
+        <p>Loading users...</p>
+      </div>
+    } @else {
+      <!-- Users Table -->
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users(); track user.id) {
+              <tr [class.current-user]="isCurrentUser(user.id)">
+                <td>{{ user.id }}</td>
+                <td>
+                  {{ user.fullname }}
+                  @if (isCurrentUser(user.id)) {
+                    <span class="badge">You</span>
+                  }
+                </td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.created_at | date:'medium' }}</td>
+                <td class="actions">
+                  <a [routerLink]="['/users/edit', user.id]" class="btn btn-sm btn-primary">
+                    ✏️ Edit
+                  </a>
+                  <button
+                    class="btn btn-sm btn-danger"
+                    (click)="deleteUser(user)"
+                    [disabled]="isCurrentUser(user.id)"
+                    [title]="isCurrentUser(user.id) ? 'Cannot delete yourself' : 'Delete user'"
+                  >
+                    🗑️ Delete
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty-state">No users found</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

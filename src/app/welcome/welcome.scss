@@ -1,0 +1,117 @@
+/* Welcome Component Styles */
+
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// Hero Section
+.hero-section {
+  background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+  color: white;
+  padding: 100px 20px;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  .hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .hero-subtitle {
+    font-size: 20px;
+    margin-bottom: 40px;
+    opacity: 0.9;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 20px;
+
+    .btn {
+      min-width: 150px;
+      padding: 15px 30px;
+      font-size: 18px;
+    }
+
+    .btn-outline {
+      border-color: white;
+      color: white;
+
+      &:hover {
+        background-color: white;
+        color: #4a90d9;
+      }
+    }
+  }
+}
+
+// Features Section
+.features-section {
+  padding: 60px 20px;
+  background-color: #f8f9fa;
+
+  .section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #343a40;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #343a40;
+    }
+
+    p {
+      color: #6c757d;
+      line-height: 1.6;
+    }
+  }
+}
+
+// Footer
+.welcome-footer {
+  background-color: #343a40;
+  color: white;
+  padding: 20px;
+  text-align: center;
+
+  p {
+    margin: 0;
+    opacity: 0.8;
+  }
+}

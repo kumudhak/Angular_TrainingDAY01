@@ -1,1 +1,22 @@
-<p>logout works!</p>
+<!-- Logout Page -->
+<div class="logout-container">
+  <div class="logout-card">
+    <!-- Logout Icon -->
+    <div class="logout-icon">👋</div>
+
+    <!-- Logout Message -->
+    <h1>You've Been Logged Out</h1>
+    <p class="logout-message">Thank you for using our application!</p>
+
+    <!-- Redirect Info -->
+    <p class="redirect-info">
+      Redirecting to login page in <strong>{{ countdown }}</strong> seconds...
+    </p>
+
+    <!-- Manual Navigation -->
+    <div class="action-buttons">
+      <a routerLink="/login" class="btn btn-primary">Login Again</a>
+      <a routerLink="/" class="btn btn-outline">Go to Home</a>
+    </div>
+  </div>
+</div>

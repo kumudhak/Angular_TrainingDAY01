@@ -1,1 +1,271 @@
-<p>document-list works!</p>
+<!-- Documents Page -->
+<div class="page-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a routerLink="/login-successful" class="nav-brand">📱 Dashboard</a>
+    <div class="nav-links">
+      <a routerLink="/chat" class="nav-link">💬 Chat</a>
+      <a routerLink="/users" class="nav-link">👥 Users</a>
+      <a routerLink="/documents" class="nav-link active">📄 Documents</a>
+      <a routerLink="/logout" class="nav-link logout-link">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="page-header">
+      <h1>📄 Document Management</h1>
+      <button class="btn btn-primary" (click)="openUploadModal()">
+        ➕ Upload Document
+      </button>
+    </div>
+
+    <!-- Messages -->
+    @if (successMessage()) {
+      <div class="alert alert-success">{{ successMessage() }}</div>
+    }
+    @if (errorMessage()) {
+      <div class="alert alert-danger">{{ errorMessage() }}</div>
+    }
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'my-documents'"
+        (click)="setActiveTab('my-documents')">
+        📁 My Documents
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'shared-resources'"
+        (click)="setActiveTab('shared-resources')">
+        🔗 Shared Resources
+        @if (sharedDocuments().length > 0) {
+          <span class="badge">{{ sharedDocuments().length }}</span>
+        }
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="loading">
+        <p>Loading documents...</p>
+      </div>
+    } @else {
+      <!-- My Documents Tab -->
+      @if (activeTab() === 'my-documents') {
+        <div class="documents-grid">
+          @for (upload of uploads(); track upload.id) {
+            <div class="document-card">
+              <div class="document-icon">
+                📄
+              </div>
+              <div class="document-info">
+                <h3 class="document-name">{{ upload.original_name }}</h3>
+                <p class="document-meta">
+                  <span>{{ upload.file_type || 'Unknown type' }}</span>
+                  <span>{{ formatFileSize(upload.file_size) }}</span>
+                </p>
+                @if (upload.description) {
+                  <p class="document-description">{{ upload.description }}</p>
+                }
+              </div>
+              <div class="document-actions">
+                <button class="btn btn-sm btn-success" (click)="openShareModal(upload)">
+                  🔗 Share
+                </button>
+                <button class="btn btn-sm btn-primary" (click)="openEditModal(upload)">
+                  ✏️ Edit
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="deleteUpload(upload)">
+                  🗑️ Delete
+                </button>
+              </div>
+            </div>
+          } @empty {
+            <div class="empty-state">
+              <p>📁 No documents uploaded yet</p>
+              <button class="btn btn-primary" (click)="openUploadModal()">
+                Upload your first document
+              </button>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Shared Resources Tab -->
+      @if (activeTab() === 'shared-resources') {
+        <div class="documents-grid">
+          @for (doc of sharedDocuments(); track doc.share_id) {
+            <div class="document-card shared">
+              <div class="document-icon">
+                🔗
+              </div>
+              <div class="document-info">
+                <h3 class="document-name">{{ doc.original_name }}</h3>
+                <p class="document-meta">
+                  <span>{{ doc.file_type || 'Unknown type' }}</span>
+                  <span>{{ formatFileSize(doc.file_size) }}</span>
+                </p>
+                <p class="shared-by">
+                  <span class="shared-label">Shared by:</span>
+                  <span class="shared-owner">{{ doc.owner_name }}</span>
+                </p>
+                @if (doc.description) {
+                  <p class="document-description">{{ doc.description }}</p>
+                }
+              </div>
+              <div class="document-actions">
+                <a [href]="getFileUrl(doc.filename)" target="_blank" class="btn btn-sm btn-secondary">
+                  📥 Download
+                </a>
+              </div>
+            </div>
+          } @empty {
+            <div class="empty-state">
+              <p>📬 No documents have been shared with you yet</p>
+              <p class="empty-hint">When someone shares a document with you, it will appear here.</p>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Upload Modal -->
+  @if (showUploadModal()) {
+    <div class="modal-overlay" (click)="closeUploadModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>Upload Document</h2>
+          <button class="close-btn" (click)="closeUploadModal()">×</button>
+        </div>
+        <form [formGroup]="uploadForm" (ngSubmit)="uploadFile()">
+          <div class="form-group">
+            <label for="file">Select File</label>
+            <input
+              type="file"
+              id="file"
+              (change)="onFileSelected($event)"
+              class="file-input"
+            />
+            @if (selectedFile) {
+              <p class="selected-file">Selected: {{ selectedFile.name }}</p>
+            }
+          </div>
+          <div class="form-group">
+            <label for="description">Description (optional)</label>
+            <textarea
+              id="description"
+              formControlName="description"
+              placeholder="Enter a description for this document..."
+              rows="3"
+            ></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" (click)="closeUploadModal()">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="!selectedFile || isUploading()">
+              @if (isUploading()) {
+                <span>Uploading...</span>
+              } @else {
+                <span>Upload</span>
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Edit Modal -->
+  @if (showEditModal()) {
+    <div class="modal-overlay" (click)="closeEditModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>Edit Document</h2>
+          <button class="close-btn" (click)="closeEditModal()">×</button>
+        </div>
+        <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+          <div class="form-group">
+            <label for="original_name">File Name</label>
+            <input
+              type="text"
+              id="original_name"
+              formControlName="original_name"
+              placeholder="Enter file name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="edit_description">Description</label>
+            <textarea
+              id="edit_description"
+              formControlName="description"
+              placeholder="Enter a description..."
+              rows="3"
+            ></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" (click)="closeEditModal()">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || isSaving()">
+              @if (isSaving()) {
+                <span>Saving...</span>
+              } @else {
+                <span>Save Changes</span>
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Share Modal -->
+  @if (showShareModal()) {
+    <div class="modal-overlay" (click)="closeShareModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>🔗 Share Document</h2>
+          <button class="close-btn" (click)="closeShareModal()">×</button>
+        </div>
+        <div class="share-content">
+          <div class="share-document-info">
+            <p><strong>Document:</strong> {{ sharingUpload()?.original_name }}</p>
+          </div>
+          <div class="form-group">
+            <label for="share-user">Select User to Share With</label>
+            <select
+              id="share-user"
+              class="form-control"
+              (change)="onUserSelect($event)">
+              <option value="">-- Select a user --</option>
+              @for (user of availableUsersForSharing(); track user.id) {
+                <option [value]="user.id">{{ user.fullname }} ({{ user.email }})</option>
+              }
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" (click)="closeShareModal()">
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-success"
+              [disabled]="!selectedUserId() || isSharing()"
+              (click)="shareDocument()">
+              @if (isSharing()) {
+                <span>Sharing...</span>
+              } @else {
+                <span>Share</span>
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

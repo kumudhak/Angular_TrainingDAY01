@@ -1,1 +1,41 @@
-<p>welcome works!</p>
+<!-- Welcome Page -->
+<div class="welcome-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <h1 class="hero-title">Communication Dashboard</h1>
+    <p class="hero-subtitle">Connect, Chat, and Manage with ease</p>
+
+    <!-- Action Buttons -->
+    <div class="hero-buttons">
+      <a routerLink="/login" class="btn btn-primary">Login</a>
+      <a routerLink="/register" class="btn btn-outline">Register</a>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features-section">
+    <h2 class="section-title">Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Group Chat</h3>
+        <p>Real-time messaging with all team members</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>User Management</h3>
+        <p>Manage users and their permissions easily</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Document Management</h3>
+        <p>Upload and manage documents securely</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="welcome-footer">
+    <p>&copy; {{ currentYear }} Communication Dashboard. All rights reserved.</p>
+  </footer>
+</div>

@@ -1,1 +1,22 @@
-<p>register-successfull works!</p>
+<!-- Register Successful Page -->
+<div class="success-container">
+  <div class="success-card">
+    <!-- Success Icon -->
+    <div class="success-icon">✅</div>
+
+    <!-- Success Message -->
+    <h1>Registration Successful!</h1>
+    <p class="success-message">Your account has been created successfully.</p>
+
+    <!-- Redirect Info -->
+    <p class="redirect-info">
+      Redirecting to login page in <strong>{{ countdown }}</strong> seconds...
+    </p>
+
+    <!-- Manual Navigation -->
+    <div class="action-buttons">
+      <a routerLink="/login" class="btn btn-primary">Login Now</a>
+      <a routerLink="/" class="btn btn-outline">Back to Home</a>
+    </div>
+  </div>
+</div>

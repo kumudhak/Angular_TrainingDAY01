@@ -1,1 +1,52 @@
-<p>login-successfull works!</p>
+<!-- Login Successful / Dashboard Page -->
+<div class="dashboard-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a routerLink="/login-successful" class="nav-brand">📱 Dashboard</a>
+    <div class="nav-links">
+      <a routerLink="/chat" class="nav-link">💬 Chat</a>
+      <a routerLink="/users" class="nav-link">👥 Users</a>
+      <a routerLink="/documents" class="nav-link">📄 Documents</a>
+      <a routerLink="/logout" class="nav-link logout-link">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="dashboard-content">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <h1>Welcome back, {{ currentUser()?.fullname || 'User' }}! 🎉</h1>
+      <p>You have successfully logged in. What would you like to do today?</p>
+    </div>
+
+    <!-- Quick Actions Grid -->
+    <div class="quick-actions">
+      <a routerLink="/chat" class="action-card chat-card">
+        <div class="action-icon">💬</div>
+        <h3>Group Chat</h3>
+        <p>Chat with other users in real-time</p>
+      </a>
+
+      <a routerLink="/users" class="action-card users-card">
+        <div class="action-icon">👥</div>
+        <h3>User Management</h3>
+        <p>View and manage user accounts</p>
+      </a>
+
+      <a routerLink="/documents" class="action-card docs-card">
+        <div class="action-icon">📄</div>
+        <h3>Documents</h3>
+        <p>Upload and manage your files</p>
+      </a>
+    </div>
+
+    <!-- User Info Card -->
+    <div class="user-info-card">
+      <h3>Your Profile</h3>
+      <div class="user-details">
+        <p><strong>Name:</strong> {{ currentUser()?.fullname }}</p>
+        <p><strong>Email:</strong> {{ currentUser()?.email }}</p>
+      </div>
+    </div>
+  </div>
+</div>
